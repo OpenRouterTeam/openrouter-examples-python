@@ -46,7 +46,7 @@ stream = client.chat.completions.create(
     stream=True,
 )
 for chunk in stream:
-    if not chunk.choices:
+    if not chunk.choices or chunk.choices[0].delta.content is None:
         continue
 
     print(chunk.choices[0].delta.content, end="")
